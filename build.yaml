@@ -1,0 +1,7 @@
+builders:
+  env:
+    import: "package:fiber_env/builder.dart"
+    builder_factories: ["envBuilder"]
+    build_extensions: {"^lib/src/features/{{}}.dart": ["lib/gen/env/{{}}.g.dart"], "^lib/src/{{}}.dart": ["lib/gen/env/{{}}.g.dart"], "^lib/{{}}.dart": ["lib/gen/env/{{}}.g.dart"], "^test/src/features/{{}}.dart": ["test/gen/env/{{}}.g.dart"], "^test/src/{{}}.dart": ["test/gen/env/{{}}.g.dart"], "^test/{{}}.dart": ["test/gen/env/{{}}.g.dart"]}
+    auto_apply: dependents
+    build_to: source
