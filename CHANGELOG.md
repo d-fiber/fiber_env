@@ -1,3 +1,7 @@
+## 1.0.1
+
+* Requires `analyzer` 14.8.0, `dart_style` 3.1.14 and `meta` 1.19.0 or later, their latest versions.
+
 ## 1.0.0
 
 * Adds `@Env(path:)` and `@EnvKey(name, defaultValue:)`: the builder reads the `.env` file of an `abstract final` class and writes each `static const` field annotated with `@EnvKey` as a constant of `_$<Class>`, in the part of its file, so that `static const String apiUrl = _$Configuration.apiUrl;` is a compile-time constant.
