@@ -82,14 +82,15 @@ final class EnvFile {
 
   const EnvFile._(this.entries);
 
-  /// The entries of [text], the content of a `.env` file.
+  /// The entries of [text], the content of a `.env` file, whose lines end
+  /// with `\n`, `\r\n` or a lone `\r`.
   ///
   /// It throws an [EnvFileException] on the first line that is not empty, a
   /// comment or `KEY=value`, and on a key set twice. Its message names the
   /// line and the key, never the value, which may be a secret.
   factory EnvFile.parse(String text) {
     final entries = <String, EnvEntry>{};
-    final lines = (text.startsWith('﻿') ? text.substring(1) : text).split('\n');
+    final lines = (text.startsWith('﻿') ? text.substring(1) : text).split(RegExp('\r\n|\r|\n'));
     for (var index = 0; index < lines.length; index++) {
       final entry = _entryOf(line: lines[index], number: index + 1);
       if (entry == null) continue;
@@ -115,7 +116,7 @@ final class EnvFile {
   static final RegExp _key = RegExp(r'^[A-Za-z_][A-Za-z0-9_]*$');
 
   static EnvEntry? _entryOf({required String line, required int number}) {
-    var rest = (line.endsWith('\r') ? line.substring(0, line.length - 1) : line).trim();
+    var rest = line.trim();
     if (rest.isEmpty || rest.startsWith('#')) return null;
     final export = RegExp(r'^export\s+').firstMatch(rest);
     if (export != null) rest = rest.substring(export.end);
