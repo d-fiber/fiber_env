@@ -55,7 +55,11 @@ DartObject? envAnnotationOf({required Element element, required String name}) {
 String envPathOf({required ClassElement element, required DartObject annotation}) {
   final path = annotation.getField('path')?.toStringValue() ?? '';
   final normalized = p.posix.normalize(path.replaceAll(r'\', '/'));
-  if (path.trim().isEmpty || p.posix.isAbsolute(normalized) || normalized == '.' || normalized.startsWith('..')) {
+  if (path.trim().isEmpty ||
+      p.posix.isAbsolute(normalized) ||
+      normalized == '.' ||
+      normalized == '..' ||
+      normalized.startsWith('../')) {
     throw InvalidGenerationSourceError(
       "The @Env of ${element.name} reads '$path': give the path of a file inside the package, from the folder of "
       "its pubspec.yaml, such as path: '.env'.",

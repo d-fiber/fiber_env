@@ -345,4 +345,52 @@ abstract final class Configuration {
       );
     });
   });
+
+  group('an annotation written another way', () {
+    test('writes the part of a class annotated with a constant Env declared in another file', () async {
+      // Arrange
+      const shared = '''
+import 'package:fiber_env/fiber_env.dart';
+
+const Env production = Env(path: '.env');
+''';
+      const source =
+          '''
+import 'package:app/src/shared.dart';
+$envHeader@production
+abstract final class Configuration {
+  @EnvKey('A')
+  static const String a = _\$Configuration.a;
+}
+''';
+
+      // Act
+      final result = await runEnvBuild(<String, String>{
+        'lib/src/shared.dart': shared,
+        'lib/src/configuration.dart': source,
+        '.env': 'A=1\n',
+      });
+
+      // Assert
+      expect(result.parts.keys, contains('lib/gen/env/configuration.g.dart'), reason: '${result.errors}');
+    });
+  });
+
+  test('reads a file of the package whose name starts with two dots', () async {
+    // Arrange
+    const source =
+        '''
+$envHeader@Env(path: '..env')
+abstract final class Configuration {
+  @EnvKey('A')
+  static const String a = _\$Configuration.a;
+}
+''';
+
+    // Act
+    final result = await runEnvBuild(<String, String>{'lib/src/configuration.dart': source, '..env': 'A=1\n'});
+
+    // Assert
+    expect(result.errors, isEmpty);
+  });
 }
