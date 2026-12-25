@@ -184,6 +184,28 @@ void main() {
       // Assert
       expect(parse, _refusal(line: 1, message: r'\U in the value of A is not an escape'));
     });
+
+    test('a file of old Mac line ends, with a lone carriage return, sets each key', () {
+      // Arrange
+      const text = 'A=1\rB=2\r';
+
+      // Act
+      final file = EnvFile.parse(text);
+
+      // Assert
+      expect(<String?>[file['A']?.value, file['B']?.value], <String?>['1', '2']);
+    });
+
+    test('a file of mixed line ends numbers its lines as an editor does', () {
+      // Arrange
+      const text = 'A=1\r\nB=2\rC=3\nA=4\n';
+
+      // Act
+      Object? parse() => EnvFile.parse(text);
+
+      // Assert
+      expect(parse, throwsA(isA<EnvFileException>().having((error) => error.line, 'line', 4)));
+    });
   });
 
   group('EnvFile.isKey', () {
