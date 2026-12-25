@@ -219,7 +219,7 @@ abstract final class Configuration {
 }
 ''',
     env: '# The port.\nPORT=80a\n',
-    message: ".env, line 2: PORT of Configuration.port is int, and '80a' is not an int: write a whole number",
+    message: '.env, line 2: PORT of Configuration.port is int, and the value is not an int: write a whole number',
   ),
   _Refusal(
     description: 'a value that is not a bool',
@@ -231,7 +231,7 @@ abstract final class Configuration {
 }
 ''',
     env: 'A=yes\n',
-    message: "'yes' is not a bool: write true or false.",
+    message: 'the value is not a bool: write true or false.',
   ),
   _Refusal(
     description: 'a value that is not one of the enum',
@@ -245,7 +245,7 @@ abstract final class Configuration {
 }
 ''',
     env: 'A=profile\n',
-    message: "'profile' is not a value of Mode: write one of debug, release.",
+    message: 'the value is not a value of Mode: write one of debug, release.',
   ),
   _Refusal(
     description: 'an item of a list that is not a double',
@@ -257,7 +257,7 @@ abstract final class Configuration {
 }
 ''',
     env: 'A=1.5, x\n',
-    message: "item 2, 'x', is not a double",
+    message: 'item 2 is not a double',
   ),
   _Refusal(
     description: 'an empty item of a list',
@@ -269,7 +269,7 @@ abstract final class Configuration {
 }
 ''',
     env: 'A=a,b,\n',
-    message: "item 3 of 'a,b,' is empty",
+    message: 'item 3 is empty',
   ),
   _Refusal(
     description: 'a line of the file that is not KEY=value',
@@ -281,7 +281,7 @@ abstract final class Configuration {
 }
 ''',
     env: 'A=1\nB\n',
-    message: ".env, line 2: 'B' is not KEY=value",
+    message: '.env, line 2: the line is not KEY=value',
   ),
   _Refusal(
     description: 'a key set twice in the file',

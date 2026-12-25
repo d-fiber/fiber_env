@@ -132,7 +132,7 @@ void main() {
       void parse() => EnvFile.parse('A=1\nB');
 
       // Assert
-      expect(parse, _refusal(line: 2, message: "'B' is not KEY=value"));
+      expect(parse, _refusal(line: 2, message: 'the line is not KEY=value'));
     });
 
     test('refuses a key that is not made of letters, digits and _', () {
@@ -140,7 +140,7 @@ void main() {
       void parse() => EnvFile.parse('API-URL=1');
 
       // Assert
-      expect(parse, _refusal(line: 1, message: "'API-URL' is not a key"));
+      expect(parse, _refusal(line: 1, message: 'the text before = is not a key'));
     });
 
     test('refuses a key that starts with a digit', () {
@@ -148,7 +148,7 @@ void main() {
       void parse() => EnvFile.parse('1A=1');
 
       // Assert
-      expect(parse, _refusal(line: 1, message: "'1A' is not a key"));
+      expect(parse, _refusal(line: 1, message: 'the text before = is not a key'));
     });
 
     test('refuses a key set twice', () {
@@ -174,7 +174,7 @@ void main() {
       void parse() => EnvFile.parse('A="a"b');
 
       // Assert
-      expect(parse, _refusal(line: 1, message: "the value of A goes on after its closing quote with 'b'"));
+      expect(parse, _refusal(line: 1, message: 'the value of A goes on after its closing quote'));
     });
 
     test('refuses an unknown escape in double quotes', () {

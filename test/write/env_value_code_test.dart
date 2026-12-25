@@ -129,20 +129,20 @@ void main() {
       // Assert
       expect(
         () => code(type: _int, value: '1.5'),
-        _refusal("'1.5' is not an int: write a whole number, such as 42, -3 or 0x1F."),
+        _refusal('the value is not an int: write a whole number, such as 42, -3 or 0x1F.'),
       );
       expect(
         () => code(type: _double, value: 'NaN'),
-        _refusal("'NaN' is not a double: write a finite number, such as 1.5 or -2e3."),
+        _refusal('the value is not a double: write a finite number, such as 1.5 or -2e3.'),
       );
       expect(
         () => code(type: _num, value: 'Infinity'),
-        _refusal("'Infinity' is not a num: write a finite number, such as 1.5 or -2e3."),
+        _refusal('the value is not a num: write a finite number, such as 1.5 or -2e3.'),
       );
-      expect(() => code(type: _bool, value: 'True'), _refusal("'True' is not a bool: write true or false."));
+      expect(() => code(type: _bool, value: 'True'), _refusal('the value is not a bool: write true or false.'));
       expect(
         () => code(type: _mode, value: 'profile'),
-        _refusal("'profile' is not a value of config.Mode: write one of debug, release."),
+        _refusal('the value is not a value of config.Mode: write one of debug, release.'),
       );
     });
 
@@ -155,8 +155,8 @@ void main() {
       void wrong() => envValueCode(type: ints, value: '1, two');
 
       // Assert
-      expect(empty, _refusal("item 2 of '1,,2' is empty: remove the extra comma, or write the value of the item."));
-      expect(wrong, _refusal("item 2, 'two', is not an int: write a whole number, such as 42, -3 or 0x1F."));
+      expect(empty, _refusal('item 2 is empty: remove the extra comma, or write the value of the item.'));
+      expect(wrong, _refusal('item 2 is not an int: write a whole number, such as 42, -3 or 0x1F.'));
     });
   });
 
