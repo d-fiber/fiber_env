@@ -1,8 +1,16 @@
-## 1.0.2
+## 2.0.0
 
-* Refuses a whole number written in hexadecimal past 64 bits, such as `0xFFFFFFFFFFFFFFFF`, instead of writing it wrapped as `-1`.
-* Writes escaped, as `\u{...}`, every invisible, direction or line-breaking character and every lone surrogate of a text, so that a part reads as it compiles, raises no warning and keeps its values once saved as UTF-8.
-* Leaves the values out of the messages of a refused line or value, which name the file, the line and the key: a secret pasted by mistake no longer ends up in the logs of the build.
+### Breaking changes
+
+* A whole number written in hexadecimal past 64 bits, such as `0xFFFFFFFFFFFFFFFF`, now stops the build for an `int` or `num` field, where it was written wrapped as `-1`. Write the signed value, `-1`, or a decimal within 64 bits.
+* The messages of a refused line or value no longer quote the value: `the line is not KEY=value`, `the text before = is not a key`, `the value of A goes on after its closing quote`, `the value is not an int`, `item 2 is not an int`, `item 2 is empty`. A tool that matched the old messages must match the new ones; the file, the line, the key and the field are still named.
+* The generated part writes invisible, direction and line-breaking characters and lone surrogates as `\u{...}` escapes, so a generated file checked in changes on the next build, with the same values.
+
+### Fixes
+
+* A part no longer raises `text_direction_code_point_in_literal`, and reads as it compiles.
+* A lone surrogate in a text or a default keeps its value once the part is saved as UTF-8.
+* A secret pasted on the wrong line or under the wrong key no longer ends up in the logs of the build.
 
 ## 1.0.1
 
