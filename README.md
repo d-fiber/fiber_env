@@ -56,7 +56,6 @@ part '../gen/env/configuration.g.dart';
 abstract final class Configuration {
   @EnvKey('API_URL')
   static const String apiUrl = _$Configuration.apiUrl;
-
   @EnvKey('PAGE_SIZE', defaultValue: 20)
   static const int pageSize = _$Configuration.pageSize;
 }
