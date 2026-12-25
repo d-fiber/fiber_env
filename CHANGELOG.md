@@ -1,4 +1,10 @@
-## 2.0.1
+## 3.0.0
+
+### Breaking changes
+
+* A lone carriage return ends a line of a `.env` file, as `\r\n` and `\n` do: a file saved with old Mac line ends, as `A=1\rB=2`, sets `A` and `B`, where it was read as one line and refused or read as one value. A file with such line ends gives other constants on the next build, and the line numbers of the build errors count each lone `\r` as a line end, as an editor does.
+
+### Fixes
 
 * The builder writes the part of a class annotated with a constant `Env` declared elsewhere, such as `@production`: it no longer skips a file whose text does not hold `Env(`.
 * `@Env(path: ...)` reads a file of the package whose name starts with two dots, as `..env`, and refuses only a path out of the package.
