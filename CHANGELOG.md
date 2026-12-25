@@ -1,3 +1,8 @@
+## 2.0.1
+
+* The builder writes the part of a class annotated with a constant `Env` declared elsewhere, such as `@production`: it no longer skips a file whose text does not hold `Env(`.
+* `@Env(path: ...)` reads a file of the package whose name starts with two dots, as `..env`, and refuses only a path out of the package.
+
 ## 2.0.0
 
 ### Breaking changes

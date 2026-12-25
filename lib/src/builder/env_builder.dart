@@ -66,7 +66,7 @@ final class EnvBuilder implements Builder {
     final input = buildStep.inputId;
     if (input.path.endsWith('.g.dart')) return;
     final source = await buildStep.readAsString(input);
-    if (!source.contains('Env(') || !await buildStep.resolver.isLibrary(input)) return;
+    if (!source.contains('@') || !await buildStep.resolver.isLibrary(input)) return;
     final library = await buildStep.resolver.libraryFor(input);
     final files = <EnvFileSource>[
       for (final path in envPathsOf(library)) await _read(buildStep: buildStep, path: path),
