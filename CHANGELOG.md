@@ -1,3 +1,9 @@
+## 1.0.2
+
+* Refuses a whole number written in hexadecimal past 64 bits, such as `0xFFFFFFFFFFFFFFFF`, instead of writing it wrapped as `-1`.
+* Writes escaped, as `\u{...}`, every invisible, direction or line-breaking character and every lone surrogate of a text, so that a part reads as it compiles, raises no warning and keeps its values once saved as UTF-8.
+* Leaves the values out of the messages of a refused line or value, which name the file, the line and the key: a secret pasted by mistake no longer ends up in the logs of the build.
+
 ## 1.0.1
 
 * Requires `analyzer` 14.8.0, `dart_style` 3.1.14 and `meta` 1.19.0 or later, their latest versions.

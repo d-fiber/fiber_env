@@ -85,7 +85,8 @@ final class EnvFile {
   /// The entries of [text], the content of a `.env` file.
   ///
   /// It throws an [EnvFileException] on the first line that is not empty, a
-  /// comment or `KEY=value`, and on a key set twice.
+  /// comment or `KEY=value`, and on a key set twice. Its message names the
+  /// line and the key, never the value, which may be a secret.
   factory EnvFile.parse(String text) {
     final entries = <String, EnvEntry>{};
     final lines = (text.startsWith('﻿') ? text.substring(1) : text).split('\n');
@@ -121,7 +122,7 @@ final class EnvFile {
     final equals = rest.indexOf('=');
     if (equals < 0) {
       throw EnvFileException(
-        message: "'$rest' is not KEY=value: write the key, =, then its value, such as API_URL=https://example.com.",
+        message: 'the line is not KEY=value: write the key, =, then its value, such as API_URL=https://example.com.',
         line: number,
       );
     }
@@ -129,8 +130,8 @@ final class EnvFile {
     if (!isKey(key)) {
       throw EnvFileException(
         message:
-            "'$key' is not a key: write it with letters, digits and _, not starting with a digit, such as "
-            'API_URL.',
+            'the text before = is not a key: write it with letters, digits and _, not starting with a digit, such '
+            'as API_URL.',
         line: number,
       );
     }
@@ -198,8 +199,8 @@ final class EnvFile {
     if (rest.isEmpty || rest.startsWith('#')) return;
     throw EnvFileException(
       message:
-          "the value of $key goes on after its closing quote with '$rest': put it inside the quotes, or start "
-          'a comment with #.',
+          'the value of $key goes on after its closing quote: put it inside the quotes, or start a comment with '
+          '#.',
       line: line,
     );
   }
