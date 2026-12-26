@@ -54,7 +54,7 @@ linter:
 
 plugins:
   fiber_lint:
-    version: ^1.6.0
+    version: ^1.6.1
     diagnostics:
       no_watch_word: true
       no_scoped_verb: true
