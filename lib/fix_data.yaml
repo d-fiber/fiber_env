@@ -1,0 +1,50 @@
+version: 1
+transforms:
+  - title: "Give the path of Env by position"
+    date: 2026-12-26
+    element:
+      uris:
+        - "package:fiber_env/fiber_env.dart"
+        - "package:fiber_app/mobile.dart"
+        - "package:fiber_app/desktop.dart"
+        - "package:fiber_app/web.dart"
+        - "package:fiber_services/fiber_services.dart"
+      constructor: ""
+      inClass: "Env"
+    changes:
+      - kind: "addParameter"
+        index: 0
+        name: "file"
+        style: "required_positional"
+        argumentValue:
+          expression: "{% path %}"
+          variables:
+            path:
+              kind: "fragment"
+              value: "arguments[path]"
+      - kind: "removeParameter"
+        name: "path"
+  - title: "Name the key of EnvKey"
+    date: 2026-12-26
+    element:
+      uris:
+        - "package:fiber_env/fiber_env.dart"
+        - "package:fiber_app/mobile.dart"
+        - "package:fiber_app/desktop.dart"
+        - "package:fiber_app/web.dart"
+        - "package:fiber_services/fiber_services.dart"
+      constructor: ""
+      inClass: "EnvKey"
+    changes:
+      - kind: "addParameter"
+        index: 1
+        name: "name"
+        style: "required_named"
+        argumentValue:
+          expression: "{% name %}"
+          variables:
+            name:
+              kind: "fragment"
+              value: "arguments[0]"
+      - kind: "removeParameter"
+        index: 0

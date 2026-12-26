@@ -3,8 +3,8 @@ formatter:
   page_width: 120
 analyzer:
   exclude:
-    - "**/*.g.dart"
     - build/**
+    - test_fixes/**
   language:
     strict-casts: true
     strict-inference: true
@@ -51,3 +51,13 @@ linter:
     prefer_relative_imports: false
 
     always_use_package_imports: true
+
+plugins:
+  fiber_lint:
+    version: ^1.6.1
+    diagnostics:
+      no_watch_word: true
+      no_scoped_verb: true
+      root_selectors: true
+      no_open_word: true
+      initialized_flag: true

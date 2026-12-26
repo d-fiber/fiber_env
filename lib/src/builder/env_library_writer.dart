@@ -69,9 +69,7 @@ final class EnvFileSource {
 /// `lib/` nor in `test/`.
 String? envPartPath(String path) {
   final parts = p.posix.split(path);
-  if (parts.length < 2 || !(parts.first == 'lib' || parts.first == 'test')) {
-    return null;
-  }
+  if (parts.length < 2 || !(parts.first == 'lib' || parts.first == 'test')) return null;
   final folders = parts.sublist(1, parts.length - 1);
   final isSrc = folders.isNotEmpty && folders.first == 'src';
   final isFeatures = isSrc && folders.length > 1 && folders[1] == 'features';
@@ -124,9 +122,9 @@ String? envPartOf({required LibraryElement library, required String path, requir
     classes.add(
       EnvPartClass(
         spec: spec,
-        constants: <EnvConstant>[
-          for (final field in spec.fields) _constant(element: element, spec: spec, field: field, file: file),
-        ],
+        constants: spec.fields
+            .map((field) => _constant(element: element, spec: spec, field: field, file: file))
+            .toList(),
       ),
     );
   }

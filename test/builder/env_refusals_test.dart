@@ -58,9 +58,9 @@ const List<_Refusal> _refusals = <_Refusal>[
   _Refusal(
     description: 'a class that is not abstract final',
     classes: r'''
-@Env(path: '.env')
+@Env('.env')
 final class Configuration {
-  @EnvKey('A')
+  @EnvKey(name: 'A')
   static const String a = _$Configuration.a;
 }
 ''',
@@ -69,9 +69,9 @@ final class Configuration {
   _Refusal(
     description: 'a field that is not static const',
     classes: r'''
-@Env(path: '.env')
+@Env('.env')
 abstract final class Configuration {
-  @EnvKey('A')
+  @EnvKey(name: 'A')
   static final String a = _$Configuration.a;
 }
 ''',
@@ -80,9 +80,9 @@ abstract final class Configuration {
   _Refusal(
     description: 'a field without an initializer',
     classes: '''
-@Env(path: '.env')
+@Env('.env')
 abstract final class Configuration {
-  @EnvKey('A')
+  @EnvKey(name: 'A')
   static const String a;
 }
 ''',
@@ -93,12 +93,12 @@ abstract final class Configuration {
   _Refusal(
     description: 'a field that reads another constant of the part',
     classes: r'''
-@Env(path: '.env')
+@Env('.env')
 abstract final class Configuration {
-  @EnvKey('A')
+  @EnvKey(name: 'A')
   static const String a = _$Configuration.b;
 
-  @EnvKey('B')
+  @EnvKey(name: 'B')
   static const String b = _$Configuration.b;
 }
 ''',
@@ -108,19 +108,19 @@ abstract final class Configuration {
   _Refusal(
     description: 'a field that reads the part without @EnvKey',
     classes: r'''
-@Env(path: '.env')
+@Env('.env')
 abstract final class Configuration {
   static const String a = _$Configuration.a;
 }
 ''',
-    message: "Configuration.a reads the part of Configuration without a key: annotate it with @EnvKey('KEY')",
+    message: "Configuration.a reads the part of Configuration without a key: annotate it with @EnvKey(name: 'KEY')",
   ),
   _Refusal(
     description: 'a type that a value cannot give',
     classes: r'''
-@Env(path: '.env')
+@Env('.env')
 abstract final class Configuration {
-  @EnvKey('A')
+  @EnvKey(name: 'A')
   static const Uri a = _$Configuration.a;
 }
 ''',
@@ -129,9 +129,9 @@ abstract final class Configuration {
   _Refusal(
     description: 'a list of nullable items',
     classes: r'''
-@Env(path: '.env')
+@Env('.env')
 abstract final class Configuration {
-  @EnvKey('A')
+  @EnvKey(name: 'A')
   static const List<String?> a = _$Configuration.a;
 }
 ''',
@@ -140,9 +140,9 @@ abstract final class Configuration {
   _Refusal(
     description: 'a key that is not one of a .env file',
     classes: r'''
-@Env(path: '.env')
+@Env('.env')
 abstract final class Configuration {
-  @EnvKey('API-URL')
+  @EnvKey(name: 'API-URL')
   static const String a = _$Configuration.a;
 }
 ''',
@@ -151,12 +151,12 @@ abstract final class Configuration {
   _Refusal(
     description: 'two fields that read one key',
     classes: r'''
-@Env(path: '.env')
+@Env('.env')
 abstract final class Configuration {
-  @EnvKey('A')
+  @EnvKey(name: 'A')
   static const String a = _$Configuration.a;
 
-  @EnvKey('A')
+  @EnvKey(name: 'A')
   static const int b = _$Configuration.b;
 }
 ''',
@@ -165,9 +165,9 @@ abstract final class Configuration {
   _Refusal(
     description: 'a default of another type',
     classes: r'''
-@Env(path: '.env')
+@Env('.env')
 abstract final class Configuration {
-  @EnvKey('B', defaultValue: 'three')
+  @EnvKey(name: 'B', defaultValue: 'three')
   static const int b = _$Configuration.b;
 }
 ''',
@@ -176,9 +176,9 @@ abstract final class Configuration {
   _Refusal(
     description: 'a path outside the package',
     classes: r'''
-@Env(path: '../.env')
+@Env('../.env')
 abstract final class Configuration {
-  @EnvKey('A')
+  @EnvKey(name: 'A')
   static const String a = _$Configuration.a;
 }
 ''',
@@ -187,9 +187,9 @@ abstract final class Configuration {
   _Refusal(
     description: 'a missing key',
     classes: r'''
-@Env(path: '.env')
+@Env('.env')
 abstract final class Configuration {
-  @EnvKey('API_URL')
+  @EnvKey(name: 'API_URL')
   static const String apiUrl = _$Configuration.apiUrl;
 }
 ''',
@@ -200,9 +200,9 @@ abstract final class Configuration {
   _Refusal(
     description: 'an empty value for an int',
     classes: r'''
-@Env(path: '.env')
+@Env('.env')
 abstract final class Configuration {
-  @EnvKey('A')
+  @EnvKey(name: 'A')
   static const int a = _$Configuration.a;
 }
 ''',
@@ -212,9 +212,9 @@ abstract final class Configuration {
   _Refusal(
     description: 'a value that is not an int',
     classes: r'''
-@Env(path: '.env')
+@Env('.env')
 abstract final class Configuration {
-  @EnvKey('PORT')
+  @EnvKey(name: 'PORT')
   static const int port = _$Configuration.port;
 }
 ''',
@@ -224,9 +224,9 @@ abstract final class Configuration {
   _Refusal(
     description: 'a value that is not a bool',
     classes: r'''
-@Env(path: '.env')
+@Env('.env')
 abstract final class Configuration {
-  @EnvKey('A')
+  @EnvKey(name: 'A')
   static const bool a = _$Configuration.a;
 }
 ''',
@@ -238,9 +238,9 @@ abstract final class Configuration {
     classes: r'''
 enum Mode { debug, release }
 
-@Env(path: '.env')
+@Env('.env')
 abstract final class Configuration {
-  @EnvKey('A')
+  @EnvKey(name: 'A')
   static const Mode a = _$Configuration.a;
 }
 ''',
@@ -250,9 +250,9 @@ abstract final class Configuration {
   _Refusal(
     description: 'an item of a list that is not a double',
     classes: r'''
-@Env(path: '.env')
+@Env('.env')
 abstract final class Configuration {
-  @EnvKey('A')
+  @EnvKey(name: 'A')
   static const List<double> a = _$Configuration.a;
 }
 ''',
@@ -262,9 +262,9 @@ abstract final class Configuration {
   _Refusal(
     description: 'an empty item of a list',
     classes: r'''
-@Env(path: '.env')
+@Env('.env')
 abstract final class Configuration {
-  @EnvKey('A')
+  @EnvKey(name: 'A')
   static const List<String> a = _$Configuration.a;
 }
 ''',
@@ -274,9 +274,9 @@ abstract final class Configuration {
   _Refusal(
     description: 'a line of the file that is not KEY=value',
     classes: r'''
-@Env(path: '.env')
+@Env('.env')
 abstract final class Configuration {
-  @EnvKey('A')
+  @EnvKey(name: 'A')
   static const String a = _$Configuration.a;
 }
 ''',
@@ -286,9 +286,9 @@ abstract final class Configuration {
   _Refusal(
     description: 'a key set twice in the file',
     classes: r'''
-@Env(path: '.env')
+@Env('.env')
 abstract final class Configuration {
-  @EnvKey('A')
+  @EnvKey(name: 'A')
   static const String a = _$Configuration.a;
 }
 ''',
@@ -298,9 +298,9 @@ abstract final class Configuration {
   _Refusal(
     description: 'a file without its part',
     classes: r'''
-@Env(path: '.env')
+@Env('.env')
 abstract final class Configuration {
-  @EnvKey('A')
+  @EnvKey(name: 'A')
   static const String a = _$Configuration.a;
 }
 ''',
@@ -312,9 +312,9 @@ abstract final class Configuration {
   _Refusal(
     description: 'a file with its part at another path',
     classes: r'''
-@Env(path: '.env')
+@Env('.env')
 abstract final class Configuration {
-  @EnvKey('A')
+  @EnvKey(name: 'A')
   static const String a = _$Configuration.a;
 }
 ''',
@@ -335,7 +335,7 @@ void main() {
       };
 
       // Act
-      final result = await runEnvBuild(files);
+      final result = await runEnvBuild(files: files);
 
       // Assert
       expect(result.isSucceeded, isFalse);

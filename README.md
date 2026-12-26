@@ -52,12 +52,11 @@ import 'package:fiber_env/fiber_env.dart';
 
 part '../gen/env/configuration.g.dart';
 
-@Env(path: '.env')
+@Env('.env')
 abstract final class Configuration {
-  @EnvKey('API_URL')
+  @EnvKey(name: 'API_URL')
   static const String apiUrl = _$Configuration.apiUrl;
-
-  @EnvKey('PAGE_SIZE', defaultValue: 20)
+  @EnvKey(name: 'PAGE_SIZE', defaultValue: 20)
   static const int pageSize = _$Configuration.pageSize;
 }
 ```

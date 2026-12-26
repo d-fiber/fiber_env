@@ -33,13 +33,11 @@ import 'package:env_example/env_example.dart';
 
 const String _banner = 'Talking to ${Configuration.apiUrl}';
 
-void main() {
-  stdout
-    ..writeln(_banner)
-    ..writeln('mode: ${Configuration.mode.name}')
-    ..writeln('timeout: ${Configuration.timeout.inSeconds}s, retry factor ${Configuration.retryFactor}')
-    ..writeln('logs: ${Configuration.isLogEnabled ? 'on' : 'off'}')
-    ..writeln('languages: ${Configuration.languages.join(', ')}')
-    ..writeln('page size: ${Configuration.pageSize}')
-    ..writeln('crash reports: ${Configuration.sentryDsn ?? 'off'}');
-}
+void main() => stdout
+  ..writeln(_banner)
+  ..writeln('mode: ${Configuration.mode.name}')
+  ..writeln('timeout: ${Configuration.timeout.inSeconds}s, retry factor ${Configuration.retryFactor}')
+  ..writeln('logs: ${Configuration.isLogEnabled ? 'on' : 'off'}')
+  ..writeln('languages: ${Configuration.languages.join(', ')}')
+  ..writeln('page size: ${Configuration.pageSize}')
+  ..writeln('crash reports: ${Configuration.sentryDsn ?? 'off'}');
