@@ -45,36 +45,36 @@ void main() {
         '''
 ${envHeader}enum Mode { debug, release }
 
-@Env(path: '.env')
+@Env('.env')
 abstract final class Configuration {
-  @EnvKey('KEY_EXAMPLE')
+  @EnvKey(name: 'KEY_EXAMPLE')
   static const String example = _\$Configuration.example;
 
-  @EnvKey('KEY_EXAMPLE2')
+  @EnvKey(name: 'KEY_EXAMPLE2')
   static const List<String> example2 = _\$Configuration.example2;
 
-  @EnvKey('PORT')
+  @EnvKey(name: 'PORT')
   static const int port = _\$Configuration.port;
 
-  @EnvKey('RATIO')
+  @EnvKey(name: 'RATIO')
   static const double ratio = _\$Configuration.ratio;
 
-  @EnvKey('LIMIT')
+  @EnvKey(name: 'LIMIT')
   static const num limit = _\$Configuration.limit;
 
-  @EnvKey('DEBUG')
+  @EnvKey(name: 'DEBUG')
   static const bool debug = _\$Configuration.debug;
 
-  @EnvKey('MODE')
+  @EnvKey(name: 'MODE')
   static const Mode mode = _\$Configuration.mode;
 
-  @EnvKey('PORTS')
+  @EnvKey(name: 'PORTS')
   static const List<int> ports = _\$Configuration.ports;
 
-  @EnvKey('SENTRY_DSN')
+  @EnvKey(name: 'SENTRY_DSN')
   static const String? sentryDsn = _\$Configuration.sentryDsn;
 
-  @EnvKey('RETRIES', defaultValue: 3)
+  @EnvKey(name: 'RETRIES', defaultValue: 3)
   static const int retries = _\$Configuration.retries;
 }
 ''';
@@ -91,7 +91,7 @@ PORTS=
 ''';
 
     // Act
-    final result = await runEnvBuild(<String, String>{'lib/src/configuration.dart': source, '.env': env});
+    final result = await runEnvBuild(files: <String, String>{'lib/src/configuration.dart': source, '.env': env});
 
     // Assert
     expect(result.errors, isEmpty);
@@ -126,33 +126,35 @@ abstract final class _$Configuration {
         '''
 ${envHeader}enum Mode { debug, release }
 
-@Env(path: '.env')
+@Env('.env')
 abstract final class Configuration {
-  @EnvKey('NAME', defaultValue: 'Demo')
+  @EnvKey(name: 'NAME', defaultValue: 'Demo')
   static const String name = _\$Configuration.name;
 
-  @EnvKey('LANGUAGES', defaultValue: <String>['fr', 'en'])
+  @EnvKey(name: 'LANGUAGES', defaultValue: <String>['fr', 'en'])
   static const List<String> languages = _\$Configuration.languages;
 
-  @EnvKey('MODE', defaultValue: Mode.debug)
+  @EnvKey(name: 'MODE', defaultValue: Mode.debug)
   static const Mode mode = _\$Configuration.mode;
 
-  @EnvKey('RATIO', defaultValue: 0.5)
+  @EnvKey(name: 'RATIO', defaultValue: 0.5)
   static const double? ratio = _\$Configuration.ratio;
 
-  @EnvKey('LIMIT', defaultValue: 10)
+  @EnvKey(name: 'LIMIT', defaultValue: 10)
   static const num limit = _\$Configuration.limit;
 
-  @EnvKey('PORT')
+  @EnvKey(name: 'PORT')
   static const int? port = _\$Configuration.port;
 
-  @EnvKey('EMPTY')
+  @EnvKey(name: 'EMPTY')
   static const String empty = _\$Configuration.empty;
 }
 ''';
 
     // Act
-    final result = await runEnvBuild(<String, String>{'lib/src/configuration.dart': source, '.env': 'PORT=\nEMPTY=\n'});
+    final result = await runEnvBuild(
+      files: <String, String>{'lib/src/configuration.dart': source, '.env': 'PORT=\nEMPTY=\n'},
+    );
 
     // Assert
     expect(result.errors, isEmpty);
@@ -174,25 +176,27 @@ abstract final class Configuration {
     // Arrange
     const source =
         '''
-$envHeader@Env(path: '.env')
+$envHeader@Env('.env')
 abstract final class Configuration {
-  @EnvKey('API_URL')
+  @EnvKey(name: 'API_URL')
   static const String apiUrl = _\$Configuration.apiUrl;
 }
 
-@Env(path: 'config/.env.prod')
+@Env('config/.env.prod')
 abstract final class Production {
-  @EnvKey('API_URL')
+  @EnvKey(name: 'API_URL')
   static const String apiUrl = _\$Production.apiUrl;
 }
 ''';
 
     // Act
-    final result = await runEnvBuild(<String, String>{
-      'lib/src/configuration.dart': source,
-      '.env': 'API_URL=http://localhost\n',
-      'config/.env.prod': 'API_URL=https://api.example.com\n',
-    });
+    final result = await runEnvBuild(
+      files: <String, String>{
+        'lib/src/configuration.dart': source,
+        '.env': 'API_URL=http://localhost\n',
+        'config/.env.prod': 'API_URL=https://api.example.com\n',
+      },
+    );
 
     // Assert
     expect(result.errors, isEmpty);
@@ -212,18 +216,17 @@ import 'package:fiber_env/fiber_env.dart';
 
 part '../../../gen/env/settings/settings_env.g.dart';
 
-@Env(path: '.env')
+@Env('.env')
 abstract final class SettingsEnv {
-  @EnvKey('A')
+  @EnvKey(name: 'A')
   static const String a = _$SettingsEnv.a;
 }
 ''';
 
     // Act
-    final result = await runEnvBuild(<String, String>{
-      'lib/src/features/settings/settings_env.dart': source,
-      '.env': 'A=1\n',
-    });
+    final result = await runEnvBuild(
+      files: <String, String>{'lib/src/features/settings/settings_env.dart': source, '.env': 'A=1\n'},
+    );
 
     // Assert
     expect(result.errors, isEmpty);
@@ -239,22 +242,24 @@ import 'package:fiber_env/fiber_env.dart' as env;
 
 part '../gen/env/configuration.g.dart';
 
-@env.Env(path: '.env')
+@env.Env('.env')
 abstract final class Configuration {
-  @env.EnvKey('MODES', defaultValue: <modes.Mode>[modes.Mode.debug])
+  @env.EnvKey(name: 'MODES', defaultValue: <modes.Mode>[modes.Mode.debug])
   static const List<modes.Mode> modes_ = _$Configuration.modes_;
 
-  @env.EnvKey('MODE')
+  @env.EnvKey(name: 'MODE')
   static const modes.Mode mode = _$Configuration.mode;
 }
 ''';
 
     // Act
-    final result = await runEnvBuild(<String, String>{
-      'lib/src/configuration.dart': source,
-      'lib/src/mode.dart': 'enum Mode { debug, release }\n',
-      '.env': 'MODE=release\n',
-    });
+    final result = await runEnvBuild(
+      files: <String, String>{
+        'lib/src/configuration.dart': source,
+        'lib/src/mode.dart': 'enum Mode { debug, release }\n',
+        '.env': 'MODE=release\n',
+      },
+    );
 
     // Assert
     expect(result.errors, isEmpty);
@@ -272,7 +277,7 @@ abstract final class Configuration {
     const source = 'const String env = "Env(";\n';
 
     // Act
-    final result = await runEnvBuild(<String, String>{'lib/src/other.dart': source});
+    final result = await runEnvBuild(files: <String, String>{'lib/src/other.dart': source});
 
     // Assert
     expect(result.isSucceeded, isTrue);
@@ -287,9 +292,9 @@ import 'package:fiber_env/fiber_env.dart';
 
 part '../gen/env/configuration.g.dart';
 
-@Env(path: '$folder/.env')
+@Env('$folder/.env')
 abstract final class Configuration {
-  @EnvKey('A')
+  @EnvKey(name: 'A')
   static const String a = _\$Configuration.a;
 }
 ''';
@@ -299,7 +304,7 @@ abstract final class Configuration {
 
     test('stops the build when it does not exist', () async {
       // Act
-      final result = await runEnvBuild(<String, String>{'lib/src/configuration.dart': source});
+      final result = await runEnvBuild(files: <String, String>{'lib/src/configuration.dart': source});
 
       // Assert
       expect(result.isSucceeded, isFalse);
@@ -317,7 +322,7 @@ abstract final class Configuration {
       File('$folder/.env.example').writeAsStringSync('A=\n');
 
       // Act
-      final result = await runEnvBuild(<String, String>{'lib/src/configuration.dart': source});
+      final result = await runEnvBuild(files: <String, String>{'lib/src/configuration.dart': source});
 
       // Assert
       expect(result.errors.join('\n'), contains('by copying $folder/.env.example.'));
@@ -329,7 +334,7 @@ abstract final class Configuration {
 
       // Act
       final result = await runEnvBuild(
-        <String, String>{'lib/src/configuration.dart': source, '$folder/.env': 'A=1\n'},
+        files: <String, String>{'lib/src/configuration.dart': source, '$folder/.env': 'A=1\n'},
         hidden: <String>['$folder/.env'],
       );
 
@@ -352,24 +357,22 @@ abstract final class Configuration {
       const shared = '''
 import 'package:fiber_env/fiber_env.dart';
 
-const Env production = Env(path: '.env');
+const Env production = Env('.env');
 ''';
       const source =
           '''
 import 'package:app/src/shared.dart';
 $envHeader@production
 abstract final class Configuration {
-  @EnvKey('A')
+  @EnvKey(name: 'A')
   static const String a = _\$Configuration.a;
 }
 ''';
 
       // Act
-      final result = await runEnvBuild(<String, String>{
-        'lib/src/shared.dart': shared,
-        'lib/src/configuration.dart': source,
-        '.env': 'A=1\n',
-      });
+      final result = await runEnvBuild(
+        files: <String, String>{'lib/src/shared.dart': shared, 'lib/src/configuration.dart': source, '.env': 'A=1\n'},
+      );
 
       // Assert
       expect(result.parts.keys, contains('lib/gen/env/configuration.g.dart'), reason: '${result.errors}');
@@ -380,15 +383,15 @@ abstract final class Configuration {
     // Arrange
     const source =
         '''
-$envHeader@Env(path: '..env')
+$envHeader@Env('..env')
 abstract final class Configuration {
-  @EnvKey('A')
+  @EnvKey(name: 'A')
   static const String a = _\$Configuration.a;
 }
 ''';
 
     // Act
-    final result = await runEnvBuild(<String, String>{'lib/src/configuration.dart': source, '..env': 'A=1\n'});
+    final result = await runEnvBuild(files: <String, String>{'lib/src/configuration.dart': source, '..env': 'A=1\n'});
 
     // Assert
     expect(result.errors, isEmpty);

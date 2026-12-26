@@ -41,12 +41,12 @@ import 'package:meta/meta_meta.dart';
 /// ```dart
 /// part '../gen/env/configuration.g.dart';
 ///
-/// @Env(path: '.env')
+/// @Env('.env')
 /// abstract final class Configuration {
-///   @EnvKey('API_URL')
+///   @EnvKey(name: 'API_URL')
 ///   static const String apiUrl = _$Configuration.apiUrl;
 ///
-///   @EnvKey('RETRIES', defaultValue: 3)
+///   @EnvKey(name: 'RETRIES', defaultValue: 3)
 ///   static const int retries = _$Configuration.retries;
 /// }
 /// ```
@@ -66,7 +66,7 @@ final class Env {
   final String path;
 
   /// The class read from the file at [path].
-  const Env({required this.path});
+  const Env(this.path);
 }
 
 /// The key of the `.env` file a field of an [Env] class reads, such as
@@ -90,5 +90,5 @@ final class EnvKey {
   final Object? defaultValue;
 
   /// The field reads the key [name], or [defaultValue] when it is missing.
-  const EnvKey(this.name, {this.defaultValue});
+  const EnvKey({required this.name, this.defaultValue});
 }

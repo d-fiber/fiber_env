@@ -32,23 +32,23 @@ import 'package:fiber_env/fiber_env.dart';
 
 part '../gen/env/configuration.g.dart';
 
-@Env(path: '.env')
+@Env('.env')
 abstract final class Configuration {
-  @EnvKey('API_URL')
+  @EnvKey(name: 'API_URL')
   static const String apiUrl = _$Configuration.apiUrl;
-  @EnvKey('TIMEOUT_SECONDS')
+  @EnvKey(name: 'TIMEOUT_SECONDS')
   static const int timeoutSeconds = _$Configuration.timeoutSeconds;
-  @EnvKey('RETRY_FACTOR', defaultValue: 2.0)
+  @EnvKey(name: 'RETRY_FACTOR', defaultValue: 2.0)
   static const double retryFactor = _$Configuration.retryFactor;
-  @EnvKey('LOGS_ENABLED')
+  @EnvKey(name: 'LOGS_ENABLED')
   static const bool isLogEnabled = _$Configuration.isLogEnabled;
-  @EnvKey('MODE')
+  @EnvKey(name: 'MODE')
   static const Mode mode = _$Configuration.mode;
-  @EnvKey('LANGUAGES')
+  @EnvKey(name: 'LANGUAGES')
   static const List<String> languages = _$Configuration.languages;
-  @EnvKey('PAGE_SIZE', defaultValue: 20)
+  @EnvKey(name: 'PAGE_SIZE', defaultValue: 20)
   static const int pageSize = _$Configuration.pageSize;
-  @EnvKey('SENTRY_DSN')
+  @EnvKey(name: 'SENTRY_DSN')
   static const String? sentryDsn = _$Configuration.sentryDsn;
   static const Duration timeout = Duration(seconds: timeoutSeconds);
 }

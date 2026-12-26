@@ -81,9 +81,7 @@ final class EnvBuilder implements Builder {
   /// that a change to it runs this step again.
   static Future<EnvFileSource> _read({required BuildStep buildStep, required String path}) async {
     final id = AssetId(buildStep.inputId.package, path);
-    if (await buildStep.canRead(id)) {
-      return EnvFileSource(path: path, text: await buildStep.readAsString(id));
-    }
+    if (await buildStep.canRead(id)) return EnvFileSource(path: path, text: await buildStep.readAsString(id));
     return EnvFileSource(
       path: path,
       text: null,

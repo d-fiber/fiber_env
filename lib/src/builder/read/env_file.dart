@@ -79,6 +79,7 @@ final class EnvEntry {
 final class EnvFile {
   /// The entries, by key.
   final Map<String, EnvEntry> entries;
+  static final RegExp _key = RegExp(r'^[A-Za-z_][A-Za-z0-9_]*$');
 
   const EnvFile._(this.entries);
 
@@ -112,8 +113,6 @@ final class EnvFile {
   /// Whether [key] can be a key of a `.env` file: letters, digits and `_`,
   /// not starting with a digit.
   static bool isKey(String key) => _key.hasMatch(key);
-
-  static final RegExp _key = RegExp(r'^[A-Za-z_][A-Za-z0-9_]*$');
 
   static EnvEntry? _entryOf({required String line, required int number}) {
     var rest = line.trim();

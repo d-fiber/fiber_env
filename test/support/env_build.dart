@@ -61,7 +61,7 @@ part '../gen/env/configuration.g.dart';
 /// Runs [EnvBuilder] with build_runner on the files of a package `app`, by
 /// path relative to its root, such as `lib/src/configuration.dart` and
 /// `.env`. Every file is one build_runner sees, but those of [hidden].
-Future<EnvBuildResult> runEnvBuild(Map<String, String> files, {List<String> hidden = const <String>[]}) async {
+Future<EnvBuildResult> runEnvBuild({required Map<String, String> files, List<String> hidden = const <String>[]}) async {
   final readerWriter = TestReaderWriter(rootPackage: 'app');
   await readerWriter.testing.loadIsolateSources();
   final errors = <String>[];

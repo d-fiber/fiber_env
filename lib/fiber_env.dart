@@ -37,12 +37,12 @@
 /// // lib/src/configuration.dart
 /// part '../gen/env/configuration.g.dart';
 ///
-/// @Env(path: '.env')
+/// @Env('.env')
 /// abstract final class Configuration {
-///   @EnvKey('API_URL')
+///   @EnvKey(name: 'API_URL')
 ///   static const String apiUrl = _$Configuration.apiUrl;
 ///
-///   @EnvKey('LANGUAGES')
+///   @EnvKey(name: 'LANGUAGES')
 ///   static const List<String> languages = _$Configuration.languages;
 /// }
 /// ```

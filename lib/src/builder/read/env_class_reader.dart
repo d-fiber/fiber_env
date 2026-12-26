@@ -42,9 +42,7 @@ DartObject? envAnnotationOf({required Element element, required String name}) {
   for (final annotation in element.metadata.annotations) {
     final value = annotation.computeConstantValue();
     final type = value?.type?.element;
-    if (type != null && type.name == name && '${type.library?.uri}'.startsWith('package:fiber_env/')) {
-      return value;
-    }
+    if (type != null && type.name == name && '${type.library?.uri}'.startsWith('package:fiber_env/')) return value;
   }
   return null;
 }
@@ -62,7 +60,7 @@ String envPathOf({required ClassElement element, required DartObject annotation}
       normalized.startsWith('../')) {
     throw InvalidGenerationSourceError(
       "The @Env of ${element.name} reads '$path': give the path of a file inside the package, from the folder of "
-      "its pubspec.yaml, such as path: '.env'.",
+      "its pubspec.yaml, such as @Env('.env').",
       element: element,
     );
   }
@@ -116,7 +114,7 @@ void _refuseUnnamed({required String className, required FieldElement field}) {
   final initializer = field.constantInitializer?.toSource() ?? '';
   if (!initializer.startsWith('_\$$className.')) return;
   throw InvalidGenerationSourceError(
-    "$className.${field.name} reads the part of $className without a key: annotate it with @EnvKey('KEY'), the "
+    "$className.${field.name} reads the part of $className without a key: annotate it with @EnvKey(name: 'KEY'), the "
     'key of the .env file it reads.',
     element: field,
   );

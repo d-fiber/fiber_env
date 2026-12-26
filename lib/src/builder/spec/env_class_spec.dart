@@ -30,27 +30,27 @@
 /// What a value of a `.env` file is read as.
 enum EnvValueKind {
   /// A `String`, as it is written.
-  string(description: 'a String'),
+  string('a String'),
 
   /// An `int`, such as `42`, `-3` or `0x1F`.
-  integer(description: 'an int'),
+  integer('an int'),
 
   /// A finite `double`, such as `1.5` or `2e3`.
-  decimal(description: 'a double'),
+  decimal('a double'),
 
   /// An `int`, or else a finite `double`.
-  number(description: 'a num'),
+  number('a num'),
 
   /// `true` or `false`.
-  boolean(description: 'a bool'),
+  boolean('a bool'),
 
   /// The name of a value of an enum.
-  enumValue(description: 'an enum');
+  enumValue('an enum');
 
   /// The kind in a message, such as `an int`.
   final String description;
 
-  const EnvValueKind({required this.description});
+  const EnvValueKind(this.description);
 }
 
 /// The type of a field of an `@Env` class, as its part writes it.
