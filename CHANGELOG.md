@@ -1,3 +1,9 @@
+## 3.0.1
+
+### Fixes
+
+* The generated parts ignore only the lints, with `// ignore_for_file: type=lint`, and no longer `unused_element`. An `@Env` class without an `@EnvKey` field gets no class `_$<Class>` in the part, as nothing would use it, so a package that analyzes its generated parts sees no warning.
+
 ## 3.0.0
 
 ### Breaking changes
