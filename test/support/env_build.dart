@@ -27,9 +27,16 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:analyzer/dart/analysis/analysis_context_collection.dart';
+import 'package:analyzer/dart/analysis/results.dart';
+import 'package:analyzer/diagnostic/diagnostic.dart';
 import 'package:build/build.dart';
 import 'package:build_test/build_test.dart';
 import 'package:fiber_env/src/builder/env_builder.dart';
+import 'package:path/path.dart' as p;
 
 /// What a build of the package `app` gave: the parts written under
 /// `gen/env/`, by path, and the messages of its errors.
@@ -85,4 +92,46 @@ Future<EnvBuildResult> runEnvBuild({required Map<String, String> files, List<Str
     errors: errors,
     isSucceeded: result.succeeded,
   );
+}
+
+/// The errors and the warnings of the Dart files of a package `app` that
+/// depends on fiber_env, which holds [files] by path relative to its root,
+/// as the sources of a build and the parts it wrote.
+Future<List<String>> envProblemsOf(Map<String, String> files) async {
+  final root = Directory.systemTemp.createTempSync('env_analysis').resolveSymbolicLinksSync();
+  try {
+    final config = File('.dart_tool/package_config.json').absolute;
+    final json = jsonDecode(config.readAsStringSync()) as Map<String, Object?>;
+    final packages = <Object?>[
+      for (final package in json['packages']! as List<Object?>)
+        <String, Object?>{
+          ...package! as Map<String, Object?>,
+          'rootUri': '${config.uri.resolve('${(package as Map<String, Object?>)['rootUri']}')}',
+        },
+      <String, Object?>{'name': 'app', 'rootUri': '../', 'packageUri': 'lib/'},
+    ];
+    final written = <String, String>{
+      '.dart_tool/package_config.json': jsonEncode(<String, Object?>{'configVersion': 2, 'packages': packages}),
+      'pubspec.yaml': 'name: app\n',
+      ...files,
+    };
+    for (final MapEntry(key: path, value: text) in written.entries) {
+      File(p.joinAll(<String>[root, ...p.posix.split(path)]))
+        ..createSync(recursive: true)
+        ..writeAsStringSync(text);
+    }
+    final session = AnalysisContextCollection(includedPaths: <String>[root]).contextFor(root).currentSession;
+    final problems = <String>[];
+    for (final path in files.keys.where((path) => path.endsWith('.dart'))) {
+      final result = await session.getErrors(p.joinAll(<String>[root, ...p.posix.split(path)]));
+      final diagnostics = result is ErrorsResult ? result.diagnostics : const <Diagnostic>[];
+      problems.addAll(<String>[
+        for (final diagnostic in diagnostics)
+          if (diagnostic.severity != Severity.info) '$path: ${diagnostic.message}',
+      ]);
+    }
+    return problems;
+  } finally {
+    Directory(root).deleteSync(recursive: true);
+  }
 }

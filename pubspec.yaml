@@ -3,7 +3,7 @@ description: >-
   Typed constants read from a .env file at build time: a builder writes each
   annotated field as a compile-time constant and refuses a missing key or a
   wrong type.
-version: 3.0.0
+version: 3.0.1
 repository: https://github.com/d-fiber/fiber_env
 
 environment:
